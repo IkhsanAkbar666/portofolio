@@ -1,0 +1,801 @@
+/* ==================== VARIABEL WARNA - TEMA ANGKASA ==================== */
+/* 
+    Anda hanya perlu mengubah kode warna (misal: #0a1128) di sini, 
+    dan seluruh website akan otomatis berubah.
+*/
+:root {
+    --primary-color: #0a1128;     /* Warna background paling gelap */
+    --secondary-color: #5d4e8e;   /* Warna sekunder (misal: garis bawah judul) */
+    --accent-color: #b185db;      /* Warna aksen (misal: teks judul, ikon) */
+    --light-bg: #1a1f3a;          /* Warna background sedikit lebih terang */
+    --dark-text: #0a1128;         /* Warna teks untuk background terang (tidak terpakai di tema gelap ini) */
+    --light-text: #a8b2d1;        /* Warna teks paragraf (putih keabuan) */
+    --space-purple: #7c3aed;      /* Warna ungu untuk gradient */
+    --space-pink: #ec4899;        /* Warna pink untuk gradient */
+    --space-blue: #3b82f6;        /* Warna biru untuk gradient */
+    --space-cyan: #06b6d4;        /* Warna cyan untuk gradient */
+}
+
+/* ==================== GLOBAL STYLES (Pengaturan Umum) ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ini adalah pengaturan standar, biarkan saja */
+}
+
+body {
+    /* FONT UTAMA: Ganti 'Poppins' jika Anda ingin font lain (harus di-import dari Google Fonts di HTML) */
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-text); /* Warna teks default (tidak terlalu terpakai di tema gelap) */
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+body::-webkit-scrollbar {
+    display: none; /* Menghilangkan scrollbar di beberapa browser */
+}
+
+html {
+    scroll-behavior: smooth; /* Membuat scroll saat klik menu menjadi halus */
+}
+
+/* Pengaturan default untuk semua <section> */
+section {
+    padding: 80px 0; /* Jarak atas-bawah 80px, kiri-kanan 0 */
+    min-height: 100vh; /* Tinggi minimal 1 layar penuh */
+    display: flex;
+    align-items: center;
+}
+
+/* JUDUL SECTION (Misal: "Tentang Saya", "Resume Saya") */
+.section-title {
+    font-size: 2.5rem; /* Ukuran font judul */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: white; /* Menggunakan warna gelap (di tema gelap, ini akan di-override) */
+    position: relative;
+    padding-bottom: 20px;
+}
+
+/* Garis bawah di judul section */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--secondary-color); /* Menggunakan warna sekunder */
+    border-radius: 2px;
+}
+
+/* ==================== NAVBAR (Menu Atas) ==================== */
+.navbar {
+    /* Ganti rgba(10, 17, 40, 0.95) untuk mengubah warna navbar. 0.95 adalah tingkat transparansi */
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%) !important;
+    backdrop-filter: blur(10px); /* Efek blur (keren, tapi bisa dihapus jika berat) */
+    box-shadow: 0 2px 20px #CC6600; /* Bayangan navbar */
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+/* Nama Brand di Navbar (MyPortfolio) */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white !important; /* Warna teks brand */
+}
+
+/* Link Menu (Home, About, ...) */
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important; /* Warna link menu */
+    font-weight: 500;
+    margin: 0 10px;
+    transition: all 0.3s;
+}
+
+/* Efek saat link menu di-hover (disorot mouse) */
+.nav-link:hover {
+    color: red !important; /* Warna berubah jadi warna aksen */
+    transform: translateY(-2px);
+}
+
+/* ==================== HOME SECTION (Tampilan Awal) ==================== */
+#home {
+    /* Background Gradient: Ini adalah kombinasi 5 warna. Anda bisa ganti warnanya */
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%);
+    position: relative;
+    color: white; /* Warna teks di section home */
+    text-align: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Efek Bintang (Advanced): Ini membuat titik-titik putih seperti bintang */
+#home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(1px 1px at 15% 90%, white, transparent);
+    background-size: 200% 200%;
+    animation: stars 60s linear infinite; /* Animasi bintang bergerak */
+    opacity: 0.6;
+}
+
+/* Animasi Bintang (Advanced) */
+@keyframes stars {
+    0% { background-position: 0 0, 40% 60%, 130% 270%, 70% 100%, 0 0, 40% 60%, 130% 270%; }
+    100% { background-position: 100% 100%, 140% 160%, 230% 370%, 170% 200%, 100% 100%, 140% 160%, 230% 370%; }
+}
+
+.home-content {
+    position: relative;
+    z-index: 1; /* Memastikan konten ada di atas bintang */
+}
+
+/* Teks Judul Nama (H1) */
+.home-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Teks Subjudul (Lead) */
+.home-content .lead {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Ikon Sosial Media (Lingkaran) */
+.social-links a {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    /* Warna lingkaran ikon (transparan ungu) */
+    background: orange(124, 58, 237, 0.2);
+    color: white; /* Warna ikon */
+    border-radius: 50%; /* Membuat jadi lingkaran */
+    margin: 0 10px;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    border: 2px solid orangered;
+}
+
+/* Efek saat ikon sosmed di-hover */
+.social-links a:hover {
+    background: linear-gradient(135deg, #000000, #330000, #4F595B, #A61C00, #CC6600); /* Ganti warna hover */
+    color: white;
+    transform: translateY(-5px); /* Efek terangkat */
+    box-shadow: 0 10px 25px red;
+    border-color: red;
+}
+
+/* ==================== ABOUT SECTION (Tentang Saya) ==================== */
+#about {
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%); /* Background gradient gelap */
+    color: #e2e8f0; /* Warna teks paragraf */
+}
+
+/* Judul section "Tentang Saya" (warna putih) */
+#about .section-title {
+    color: white;
+}
+/* Garis bawah judul (warna gradient) */
+#about .section-title::after {
+    background: linear-gradient(90deg, #A61C00, #CC6600);
+}
+
+/* Foto Profil */
+.profile-img {
+    width: 100%;
+    max-width: 350px; /* Ukuran maksimal foto */
+    border-radius: 20px; /* Membuat sudut melengkung */
+    box-shadow: 0 10px 40px red; /* Bayangan foto */
+    transition: transform 0.3s;
+    border: 3px solid black;
+}
+/* Efek hover foto profil */
+.profile-img:hover {
+    transform: scale(1.05); /* Sedikit membesar */
+    box-shadow: 0 15px 50px rgba(124, 58, 237, 0.6);
+}
+
+.about-info {
+    padding: 20px;
+}
+/* Teks profesi (Web Developer & Designer) */
+.about-info h3 {
+    color: orangered; /* Warna aksen */
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.about-info p {
+    color: #cbd5e1; /* Warna teks deskripsi diri */
+}
+.info-item {
+    margin-bottom: 15px;
+    color: #cbd5e1;
+}
+/* Teks (Nama, Alamat, Email) */
+.info-item strong {
+    color: lightsalmon; /* Warna aksen */
+    margin-right: 10px;
+}
+/* Ikon di data diri */
+.info-item i {
+    color: orangered; /* Warna ungu */
+}
+
+/* ==================== RESUME SECTION ==================== */
+#resume {
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%);
+    color: #e2e8f0;
+}
+#resume .section-title {
+    color: white;
+}
+#resume .section-title::after {
+    background: linear-gradient(90deg, #A61C00, #CC6600);
+}
+#resume h3 {
+    color: orangered;
+}
+
+/* CATATAN: CSS untuk .timeline, .timeline::before, dan .timeline-item 
+   telah dihapus karena kelas-kelas ini tidak digunakan di index.html 
+   dan berpotensi menyebabkan error layout.
+*/
+
+/* Kotak untuk item Pendidikan/Pengalaman */
+.timeline-card {
+    background: transparent; /* Background kotak (transparan) */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px red;
+    transition: all 0.3s;
+    border: 1px solid black;
+    backdrop-filter: blur(10px); /* Efek blur di background kotak */
+    margin-bottom: 30px; /* Ditambahkan agar ada jarak antar kartu */
+}
+/* Efek hover kotak resume */
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px red;
+    border-color: red;
+}
+/* Judul (misal: "SD Negeri 1 Kejawen") */
+.timeline-card h4 {
+    color: red;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+/* Teks tahun */
+.timeline-card .year {
+    color: orange; /* Warna cyan */
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.timeline-card p {
+    color: #cbd5e1; /* Warna teks deskripsi */
+}
+.timeline-card i {
+    color: red;
+}
+
+/* ==================== SKILLS SECTION ==================== */
+#skills {
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%); 
+    color: #e2e8f0;
+}
+#skills .section-title {
+    color: white;
+}
+#skills .section-title::after {
+    background: linear-gradient(90deg, #A61C00, #CC6600);
+}
+
+/* Kotak untuk item skill */
+.skill-item {
+    background: transparent;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    border: 1px solid black;
+    box-shadow: 0 5px 20px red;
+    transition: all 0.3s ease-in-out;
+}
+.skill-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px red;
+    border-color: red;
+}
+
+/* Nama skill (HTML & CSS) */
+.skill-name {
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+}
+.skill-name i {
+    color: red; /* Warna ikon skill */
+    margin-right: 12px;
+    font-size: 1.5rem;
+    width: 25px; 
+    text-align: center;
+}
+
+/* Background dari progress bar (yang abu-abu) */
+.progress {
+    height: 25px;
+    border-radius: 15px;
+    background: rgba(10, 17, 40, 0.8);
+    padding: 4px;
+    overflow: visible; 
+}
+
+/* Bar progres (yang berwarna) */
+.progress-bar {
+    border-radius: 12px;
+    /* Background gradient untuk bar */
+    background: linear-gradient(90deg, #A61C00 75%, #CC6600 100%);;
+    background-size: 300% 300%;
+    transition: width 1s ease; /* Animasi saat bar terisi */
+    animation: gradient-animation 3s ease-in-out infinite; /* Animasi warna gradient */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Deskripsi di bawah progress bar */
+.skill-description {
+    font-size: 0.9rem;
+    color: var(--light-text); /* Warna teks putih keabuan */
+    margin-top: 10px;
+}
+
+/* Animasi untuk gradient di progress bar (Advanced) */
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==================== CONTACT SECTION (Kontak) ==================== */
+#contact {
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%);
+    color: #e2e8f0;
+}
+#contact .section-title {
+    color: white;
+}
+#contact .section-title::after {
+    background: linear-gradient(90deg, #A61C00, #CC6600);
+}
+
+/* Kotak formulir kontak */
+.contact-form {
+    background: transparent;
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid red;
+    box-shadow: 0 10px 40px red;
+}
+
+.input-group-custom {
+    position: relative;
+}
+/* Ikon di dalam input form */
+.input-group-custom i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: red;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+/* Input (Nama, Email, Pesan) */
+.input-group-custom .form-control {
+    border: 1px solid red;
+    border-radius: 10px;
+    padding: 15px 15px 15px 45px; /* Padding kiri agar ada ruang untuk ikon */
+    background: black; /* Background input */
+    color: white; /* Warna teks yang diketik user */
+    transition: all 0.3s;
+}
+/* Teks placeholder (Nama Lengkap, Email Anda, ...) */
+.input-group-custom .form-control::placeholder {
+    color: #a8b2d1;
+}
+/* Efek saat input di-klik (focus) */
+.input-group-custom .form-control:focus {
+    box-shadow: 0 0 0 3px orangered; /* Bayangan ungu */
+    background: rgba(10, 17, 40, 1);
+    border-color: black;
+}
+.input-group-custom .form-control:focus + i {
+    color: red; /* Ikon berubah warna saat input aktif */
+}
+
+/* Tombol Kirim Pesan */
+.btn-send {
+    background: linear-gradient(135deg, red, black);
+    color: white;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 50px; /* Tombol oval */
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgb(235, 72, 72);
+}
+.btn-send:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px red;
+}
+
+/* --- SECTION HOBBY/MINAT --- */
+
+.hobby-section {
+    padding: 100px 0;
+    text-align: center;
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title::after {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #A61C00, #CC6600);
+}
+
+.section-subtitle {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 60px;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.hobby-card {
+    background-color: transparent;
+    padding-bottom: 30px; /* Padding bawah untuk teks */
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden; /* Penting untuk efek overlay gambar */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 2px solid black;
+    cursor: pointer;
+    text-align: left;
+}
+
+.hobby-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+        0 0 15px rgba(var(red), 0.5),
+        0 8px 25px rgba(var(red), 0.8);
+    border-color: var(red);
+}
+
+/* --- Gaya untuk Gambar Hobi --- */
+.card-image-wrapper {
+    position: relative; /* Penting untuk menempatkan overlay di atas gambar */
+    width: 100%;
+    height: 200px; /* Tinggi tetap untuk gambar */
+    overflow: hidden;
+    margin-bottom: 20px; /* Jarak antara gambar dan teks */
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
+    display: block;
+    transition: transform 0.4s ease; /* Efek zoom gambar */
+}
+
+/* Efek Zoom Gambar saat Hover */
+.hobby-card:hover .card-image {
+    transform: scale(1.1); /* Zoom out gambar */
+}
+
+/* --- Overlay Gambar Keren --- */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(var(--black), 0.7); /* Latar belakang gelap transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Awalnya tersembunyi */
+    transition: opacity 0.4s ease;
+}
+
+/* Munculkan Overlay saat Hover */
+.hobby-card:hover .image-overlay {
+    opacity: 1;
+}
+
+.overlay-text {
+    color: red; /* Teks overlay bersinar merah */
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 
+        0 0 8px red,
+        0 0 15px red; /* Efek neon pada teks overlay */
+}
+/* --- Akhir Gaya Gambar Hobi --- */
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: red;
+    margin: 0 30px 10px 30px; /* Padding samping untuk judul */
+}
+
+.card-description {
+    color: white;
+    font-size: 1rem;
+    margin: 0 30px; /* Padding samping untuk deskripsi */
+}
+
+/* Media Query Responsif */
+@media (max-width: 600px) {
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.favorites {
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%);
+    min-height: 100vh;
+}
+
+.favorites h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+.highlight {
+    color: white;
+}
+
+.favorites-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.favorite-card {
+    background: #222;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 238, 255, 0.1);
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color:red;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.card-header h3 {
+    font-size: 1.25rem;
+    color: white;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    flex-grow: 1;
+    scrollbar-width: thin;
+    scrollbar-color: red black;
+}
+
+.card-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.card-content::-webkit-scrollbar-track {
+    background: #222;
+    border-radius: 3px;
+}
+
+.card-content::-webkit-scrollbar-thumb {
+    background: #0ef;
+    border-radius: 3px;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background: #333;
+    border-radius: 1.5rem;
+}
+
+.song-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 0.25rem;
+    margin-right: 1rem;
+}
+
+.song-info h4 {
+    color: white;
+    margin: 0;
+}
+
+.song-info p {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.Movie-item,
+.Game-item {
+    display: flex; 
+    align-items: flex-start;
+    background: #333;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: left;
+}
+
+.Movie-item img,
+.Game-item img {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-right: 1rem;
+}
+
+.Movie-item .text-content,
+.Game-item .text-content {
+    display: flex;
+    flex-direction: column; 
+    justify-content: flex-start;
+}
+
+.Movie-item h4,
+.Game-item h4 {
+    color: white;
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.Movie-item p,
+.Game-item p {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    .favorites-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .favorites-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .favorites {
+        padding: 2rem 1rem;
+    }
+
+    .favorite-card {
+        height: 500px;
+    }
+}
+
+.favorite-card:hover {
+    box-shadow: 0 8px 12px rgba(0, 238, 255, 0.2);
+}
+
+.song-item:hover,
+.comic-item:hover,
+.anime-item:hover {
+    transform: scale(1.01);
+    transition: transform 0.3s ease;
+}
+
+/* Info kontak (Email, WA, Lokasi) */
+.contact-info {
+    margin-top: 50px;
+}
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #e2e8f0;
+}
+.contact-info-item i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: red;
+}
+
+/* ==================== FOOTER (Bagian Bawah) ==================== */
+footer {
+    background: linear-gradient(90deg, #000000 0%, #330000 30%, #4F595B 50%, #A61C00 75%, #CC6600 100%); /* Warna background footer */
+    color: white; /* Warna teks footer */
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ==================== RESPONSIVE (Tampilan di HP) ==================== */
+/* Ini adalah pengaturan agar website terlihat bagus di layar kecil (HP).
+   Biasanya tidak perlu diubah oleh pemula.
+*/
+@media (max-width: 768px) {
+    .home-content h1 {
+        font-size: 2.5rem; /* Ukuran font judul di HP */
+    }
+
+    .section-title {
+        font-size: 2rem; /* Ukuran font judul section di HP */
+    }
+
+    section {
+        padding: 60px 0; /* Jarak atas-bawah section di HP */
+    }
+}
